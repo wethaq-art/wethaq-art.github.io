@@ -104,7 +104,10 @@ footer .soc{display:flex;gap:16px;justify-content:center;margin:10px 0}
       <label>المقاس التقريبي (سم)</label><input id="cs">
       <label>اللون / اللمعة</label><input id="cc">
       <label>الاسم أو الآية أو التصميم المطلوب</label><textarea id="cd"></textarea>
+      <label>صورة التصميم (اختياري)</label><input id="cp" type="file" accept="image/*" onchange="prevImg(this)">
+      <div id="cpv" style="display:none;margin-top:10px;text-align:center"><img id="cpi" alt="معاينة الصورة" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #444"><div style="font-size:13px;opacity:.85;margin-top:6px">الصورة دي هتبعتها بنفسك في شات واتساب بعد ما يفتح (واتساب مبيقبلش رفع صورة من الموقع).</div></div>
       <button class="btn wa" style="width:100%;margin-top:14px">ابعت الطلب على واتساب</button>
+      <div id="cnote" style="display:none;margin-top:10px;font-size:14px;color:var(--gold,#c9a96e)">اتفتح واتساب برسالة الطلب. لو معاك صورة التصميم، ابعتها في نفس الشات بعد الرسالة.</div>
     </form>
   </div>
 </section>
@@ -205,8 +208,9 @@ function sendCart(){
  ks.forEach(function(id){var p=P.find(x=>x.id==id),q=cart[id];tot+=price(p)*q;t+="- "+p.n+" ("+p.s+") × "+q+" = "+price(p)*q+" جنيه\n"});
  t+="الإجمالي (من غير الشحن): "+tot+" جنيه\nالاسم: "+document.getElementById("un").value+"\nالمحافظة: "+document.getElementById("ug").value+"\nطريقة الدفع: "+document.getElementById("up").value;
  window.open(wa(t),"_blank")}
-function sendCustom(e){e.preventDefault();var v=function(i){return document.getElementById(i).value};
- window.open(wa("السلام عليكم، عايز قطعة من تصميمي:\nالاسم: "+v("cn")+"\nالمحافظة: "+v("cg")+"\nالقطعة: "+v("ct")+"\nالمقاس: "+v("cs")+"\nاللون: "+v("cc")+"\nالتصميم المطلوب: "+v("cd")),"_blank");return false}
+function prevImg(inp){var f=inp.files&&inp.files[0],b=document.getElementById("cpv");if(!f){b.style.display="none";return}document.getElementById("cpi").src=URL.createObjectURL(f);b.style.display="block"}
+function sendCustom(e){e.preventDefault();var v=function(i){return document.getElementById(i).value};var pf=document.getElementById("cp").files.length>0;
+ window.open(wa("السلام عليكم، عايز قطعة من تصميمي:\nالاسم: "+v("cn")+"\nالمحافظة: "+v("cg")+"\nالقطعة: "+v("ct")+"\nالمقاس: "+v("cs")+"\nاللون: "+v("cc")+"\nالتصميم المطلوب: "+v("cd")+(pf?"\nهبعتلك صورة التصميم في الشات بعد الرسالة دي":"")),"_blank");document.getElementById("cnote").style.display="block";return false}
 document.getElementById("waMain").href=wa("السلام عليكم، عايز أسأل عن منتجات وثاق");
 document.getElementById("fab").href=wa("السلام عليكم، عايز أسأل عن منتجات وثاق");
 if(!onSale)document.getElementById("promo").style.display="none";
