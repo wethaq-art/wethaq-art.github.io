@@ -32,6 +32,7 @@ h2{color:var(--gold);font-size:24px;margin-bottom:18px;text-align:center}
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .trust div{background:var(--card);border:1px solid #333;border-radius:10px;padding:12px;text-align:center;font-size:14px}
 .trust b{display:block;color:var(--gold);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;-webkit-overflow-scrolling:touch}.tabs button{flex:none;background:none;border:1px solid #444;color:var(--ivory);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #333;display:flex;flex-direction:column}
 .card .ph{aspect-ratio:3/4;background:#111}
@@ -90,6 +91,7 @@ footer .soc{display:flex;gap:16px;justify-content:center;margin:10px 0}
 
 <section id="shop">
   <h2>القطع المتاحة</h2>
+  <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -166,18 +168,18 @@ var WA="201125695273";
 var SALE_END=new Date("2026-12-08T00:00:00+02:00"); // بعد 7 ديسمبر ينتهي الخصم
 var onSale=new Date()<SALE_END;
 var P=[
- {id:1,n:"تصميم بسملة (كوفي مربع - فضي)",s:"50×50 سم",p:400,i:1},
- {id:2,n:"تصميم قل هو الله أحد (كوفي - أكريليك لامع)",s:"50×65 سم",p:500,i:2},
- {id:3,n:"ولسوف يعطيك ربك فترضى (خشب)",s:"40×65 سم",p:200,i:3},
- {id:4,n:"قلب هياكل عظمية - أبيض",s:"35×20 سم",p:200,i:4},
- {id:5,n:"قلب هياكل عظمية - وردي",s:"50×30 سم",p:300,i:5},
- {id:6,n:"رأس قطة (مرآة أكريليك)",s:"40×40 سم",p:300,i:6},
- {id:7,n:"مراية القطط يين يانج",s:"50×50 سم",p:300,i:7},
- {id:8,n:"مراية باتمان أكريليك",s:"50×20 سم",p:250,i:8},
- {id:9,n:"تصميم وقل رب أنزلني منزلا مباركا (أكريليك لامع)",s:"40×80 سم",p:500,i:9},
- {id:10,n:"مراية بروفايل توماس شيلبي (أكريليك فضي)",s:"45×40 سم",p:350,i:10},
- {id:11,n:"تصميم بسملة دائرية \"حيطتك فاضية؟\" (مراية أكريليك)",s:"60×60 سم",p:800,i:11},
- {id:12,n:"لوحة بإطار مفتاح يوناني (مرايا أكريليك)",s:"70×50 سم",p:900,i:12}
+ {id:1,c:"a",n:"تصميم بسملة (كوفي مربع - فضي)",s:"50×50 سم",p:400,i:1},
+ {id:2,c:"a",n:"تصميم قل هو الله أحد (كوفي - أكريليك لامع)",s:"50×65 سم",p:500,i:2},
+ {id:3,c:"a",n:"ولسوف يعطيك ربك فترضى (خشب)",s:"40×65 سم",p:200,i:3},
+ {id:4,c:"h",n:"قلب هياكل عظمية - أبيض",s:"35×20 سم",p:200,i:4},
+ {id:5,c:"h",n:"قلب هياكل عظمية - وردي",s:"50×30 سم",p:300,i:5},
+ {id:6,c:"p",n:"رأس قطة (مرآة أكريليك)",s:"40×40 سم",p:300,i:6},
+ {id:7,c:"p",n:"مراية القطط يين يانج",s:"50×50 سم",p:300,i:7},
+ {id:8,c:"c",n:"مراية باتمان أكريليك",s:"50×20 سم",p:250,i:8},
+ {id:9,c:"a",n:"تصميم وقل رب أنزلني منزلا مباركا (أكريليك لامع)",s:"40×80 سم",p:500,i:9},
+ {id:10,c:"c",n:"مراية بروفايل توماس شيلبي (أكريليك فضي)",s:"45×40 سم",p:350,i:10},
+ {id:11,c:"a",n:"تصميم بسملة دائرية \"حيطتك فاضية؟\" (مراية أكريليك)",s:"60×60 سم",p:800,i:11},
+ {id:12,c:"a",n:"لوحة بإطار مفتاح يوناني (مرايا أكريليك)",s:"70×50 سم",p:900,i:12}
 ];
 function price(p){return onSale?Math.round(p.p*0.8):p.p}
 function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
@@ -189,8 +191,11 @@ function openCart(){document.getElementById("cart").classList.add("open")}
 function closeCart(){document.getElementById("cart").classList.remove("open")}
 function orderOne(id){var p=P.find(x=>x.id==id);
  window.open(wa("السلام عليكم، عايز أطلب من وثاق:\n"+p.n+" ("+p.s+")\nالسعر: "+price(p)+" جنيه"),"_blank")}
+var CATS=[["all","الكل"],["a","آيات وأدعية"],["c","شخصيات وأفلام"],["p","قطط"],["h","قلوب"]],CAT="all";
+function setCat(c){CAT=c;render()}
 function render(){
- var g="";P.forEach(function(p){
+ document.getElementById("tabs").innerHTML=CATS.map(function(x){return '<button class="'+(x[0]==CAT?"on":"")+'" onclick="setCat(\''+x[0]+'\')">'+x[1]+'</button>'}).join("");
+ var g="";P.filter(function(p){return CAT=="all"||p.c==CAT}).forEach(function(p){
   var pr=onSale?'<span class="price">'+price(p)+' جنيه<s>'+p.p+'</s></span>':'<span class="price">'+p.p+' جنيه</span>';
   g+='<div class="card"><div class="ph"><img loading="lazy" src="'+IMGS[p.i]+'" alt="'+p.n+'"></div><div class="b"><h3>'+p.n+'</h3><div class="size">'+p.s+'</div>'+pr+
   '<button class="btn" onclick="add('+p.id+')">أضف للسلة</button><button class="btn ghost" onclick="orderOne('+p.id+')">اطلب على واتساب</button></div></div>'});
